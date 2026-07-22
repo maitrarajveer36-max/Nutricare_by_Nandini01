@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCare by Nandini | Premium Clinical Nutrition & Wellness</title>
+    <meta name="description" content="NutriCare by Nandini offers personalized, evidence-based nutrition plans for weight management, PCOS, diabetes, and holistic wellness. Book your consultation today.">
+    <meta name="keywords" content="Nutritionist, Nandini Roy Chowdhury, Dietitian, Weight Loss, PCOS Diet, Clinical Nutrition, NutriCare">
+    <meta name="author" content="Nandini Roy Chowdhury">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nutricarebynandini.com/">
+    <meta property="og:title" content="NutriCare by Nandini | Premium Clinical Nutrition">
+    <meta property="og:description" content="Personalized, evidence-based nutrition plans for holistic wellness.">
+    <meta property="og:image" content="https://placehold.co/1200x630/1F4E3D/FAF9F6?text=NutriCare+by+Nandini">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nutricarebynandini.com/">
+    <meta property="twitter:title" content="NutriCare by Nandini | Premium Clinical Nutrition">
+    <meta property="twitter:description" content="Personalized, evidence-based nutrition plans for holistic wellness.">
+    
+    <!-- Favicon (using SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 70V30l40 40V30' stroke='%231F4E3D' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M70 30C80 20 90 25 90 35c0 10-20 15-20 15' fill='%238BA888'/></svg>">
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "NutriCare by Nandini",
+      "founder": {
+        "@type": "Person",
+        "name": "Nandini Roy Chowdhury"
+      },
+      "foundingDate": "2025",
+      "description": "Premium clinical nutrition and personalized diet plans.",
+      "telephone": "+91-9593369672",
+      "email": "nutricarebynandini@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IN"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            ivory: '#FAF9F6',
+                            beige: '#F5F0E6',
+                            sage: '#8BA888',
+                            olive: '#5E6B56',
+                            emerald: '#1F4E3D',
+                            gold: '#C5A869',
+                            dark: '#2C332A',
+                            lightgray: '#E8EBE6'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 78, 61, 0.05)',
+                        'soft': '0 20px 40px -15px rgba(31, 78, 61, 0.1)',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #FAF9F6;
+            color: #2C332A;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .glass-nav {
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 168, 136, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8BA888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5E6B56;
+        }
+
+        /* Micro Animations */
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(31, 78, 61, 0.15);
+        }
+
+        .image-reveal {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .image-reveal.revealed {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Page Transitions */
+        .view-section {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #FAF9F6;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -50px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-brand-dark selection:bg-brand-sage selection:text-white">
+
+    <div id="loader">
+        <div class="flex flex-col items-center">
+            <!-- Premium SVG Logo animated -->
+            <svg class="w-20 h-20 animate-pulse" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 70V30l40 40V30" stroke="#1F4E3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M70 30C85 20 95 30 95 45c0 15-25 15-25 15" fill="#8BA888" opacity="0.8"/>
+            </svg>
+            <p class="font-serif text-brand-emerald mt-4 text-xl tracking-widest uppercase">NutriCare</p>
+        </div>
+    </div>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Brand -->
+            <a href="#" onclick="router('home')" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30 70V30l40 40V30" stroke="#1F4E3D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M70 30C82 22 92 28 92 40c0 12-22 20-22 20" fill="#8BA888" opacity="0.9"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-serif font-semibold text-xl text-brand-emerald leading-none">NutriCare</span>
+                    <span class="text-[10px] tracking-widest text-brand-olive uppercase mt-1">By Nandini</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#" onclick="router('home')" class="nav-link text-sm font-medium hover:text-brand-sage transition-colors">Home</a>
+                <a href="#" onclick="router('about')" class="nav-link text-sm font-medium hover:text-brand-sage transition-colors">About Me</a>
+                <a href="#" onclick="router('contact')" class="nav-link text-sm font-medium hover:text-brand-sage transition-colors">Contact Us</a>
+                <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="bg-brand-emerald text-brand-ivory px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark transition-all hover:shadow-lg hover:shadow-brand-emerald/30 flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-emerald p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-ivory/95 backdrop-blur-xl border-t border-brand-sage/20 flex-col items-center py-8 gap-6 shadow-xl">
+            <a href="#" onclick="router('home')" class="text-lg font-medium text-brand-dark">Home</a>
+            <a href="#" onclick="router('about')" class="text-lg font-medium text-brand-dark">About Me</a>
+            <a href="#" onclick="router('contact')" class="text-lg font-medium text-brand-dark">Contact Us</a>
+            <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="bg-brand-emerald text-brand-ivory px-8 py-3 rounded-full text-base font-semibold mt-4 flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp</a>
+        </div>
+    </nav>
+
+    <!-- ================= HOME VIEW ================= -->
+    <main id="home-view" class="view-section active pt-24 relative">
+        
+        <!-- Background Blobs -->
+        <div class="blob bg-brand-sage w-[500px] h-[500px] top-0 left-[-100px]"></div>
+        <div class="blob bg-brand-gold/30 w-[400px] h-[400px] top-[20%] right-[-50px]" style="animation-delay: -5s;"></div>
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 md:px-12 py-20 lg:py-32 flex flex-col-reverse lg:flex-row items-center gap-16 relative z-10">
+            <div class="flex-1 space-y-8 gs-reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-sage/10 border border-brand-sage/20 text-brand-olive text-sm font-medium">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Premium Clinical Nutrition
+                </div>
+                <h1 class="font-serif text-5xl lg:text-7xl text-brand-dark leading-[1.1]">
+                    Elevate Your Health, <br><span class="text-brand-emerald italic">Elegantly.</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-xl leading-relaxed">
+                    Personalized, evidence-based nutrition coaching designed to seamlessly integrate into your lifestyle. Transform your wellness journey with expert guidance.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="bg-brand-emerald text-brand-ivory px-8 py-4 rounded-full font-semibold hover:bg-brand-dark transition-all hover:shadow-xl hover:shadow-brand-emerald/20 flex items-center justify-center gap-2 group">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Chat on WhatsApp
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <button onclick="document.getElementById('services').scrollIntoView()" class="px-8 py-4 rounded-full font-semibold text-brand-emerald border-2 border-brand-emerald/20 hover:border-brand-emerald hover:bg-brand-emerald/5 transition-all flex items-center justify-center">
+                        Learn More
+                    </button>
+                </div>
+                <div class="flex items-center gap-6 pt-8 border-t border-brand-sage/20">
+                    <div class="flex -space-x-4">
+                        <img src="https://placehold.co/100x100/8BA888/FFF?text=1" class="w-12 h-12 rounded-full border-2 border-brand-ivory" alt="Patient">
+                        <img src="https://placehold.co/100x100/5E6B56/FFF?text=2" class="w-12 h-12 rounded-full border-2 border-brand-ivory" alt="Patient">
+                        <img src="https://placehold.co/100x100/1F4E3D/FFF?text=3" class="w-12 h-12 rounded-full border-2 border-brand-ivory" alt="Patient">
+                        <div class="w-12 h-12 rounded-full border-2 border-brand-ivory bg-brand-gold text-white flex items-center justify-center font-bold text-sm">+97</div>
+                    </div>
+                    <div class="text-sm font-medium text-gray-600">
+                        <span class="text-brand-dark font-bold">100+</span> happy patients <br>transformed.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative w-full max-w-lg lg:max-w-none mx-auto gs-reveal">
+                <!-- Premium Image Container -->
+                <div class="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] hover-lift">
+                    <img src="nutricare.jpeg" alt="Nandini Roy Chowdhury" class="w-full h-full object-cover">
+                    <!-- Overlay Gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/40 to-transparent"></div>
+                </div>
+                <!-- Floating Element 1 -->
+                <div class="absolute top-10 -left-10 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-glass border border-white flex items-center gap-4 animate-[float_6s_ease-in-out_infinite]">
+                    <div class="bg-brand-sage/20 p-3 rounded-xl text-brand-emerald">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Verified</p>
+                        <p class="text-sm font-bold text-brand-dark">Clinical Expert</p>
+                    </div>
+                </div>
+                <!-- Floating Element 2 -->
+                <div class="absolute bottom-20 -right-8 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-glass border border-white flex items-center gap-4 animate-[float_8s_ease-in-out_infinite_reverse]">
+                    <div class="bg-brand-gold/20 p-3 rounded-xl text-brand-gold">
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <p class="text-xs text-gray-500 font-medium">Reviews</p>
+                            <span class="bg-brand-gold/20 text-brand-gold text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Premium</span>
+                        </div>
+                        <p class="text-sm font-bold text-brand-dark">⭐ 4.8/5 Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-brand-emerald text-brand-ivory py-24 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-sage rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="text-center mb-16 gs-reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4">The NutriCare Difference</h2>
+                    <p class="text-brand-sage text-lg max-w-2xl mx-auto">A holistic, science-backed approach to your well-being.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature Cards -->
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 gs-reveal">
+                        <div class="bg-brand-sage/20 w-14 h-14 rounded-2xl flex items-center justify-center text-brand-sage mb-6">
+                            <i data-lucide="user-check" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Personalized Plans</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Diet charts customized entirely to your body type, medical history, and lifestyle.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 gs-reveal" style="transition-delay: 100ms">
+                        <div class="bg-brand-gold/20 w-14 h-14 rounded-2xl flex items-center justify-center text-brand-gold mb-6">
+                            <i data-lucide="laptop" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Online Consultation</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Expert guidance from the comfort of your home, available globally via video calls.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 gs-reveal" style="transition-delay: 200ms">
+                        <div class="bg-brand-sage/20 w-14 h-14 rounded-2xl flex items-center justify-center text-brand-sage mb-6">
+                            <i data-lucide="microscope" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Evidence-Based</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">No fad diets. Only scientifically proven nutritional strategies for sustainable results.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 gs-reveal" style="transition-delay: 300ms">
+                        <div class="bg-brand-gold/20 w-14 h-14 rounded-2xl flex items-center justify-center text-brand-gold mb-6">
+                            <i data-lucide="heart" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Lifestyle Coaching</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Beyond food, we focus on sleep, stress management, and daily habit building.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gs-reveal">
+                <div class="max-w-2xl">
+                    <span class="text-brand-emerald font-semibold tracking-wider text-sm uppercase">Expertise</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mt-2 mb-4">Specialized Nutrition</h2>
+                    <p class="text-gray-600 text-lg">Targeted dietary interventions for diverse health conditions.</p>
+                </div>
+            </div>
+            
+            <!-- Dynamic Services Grid Container -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <section class="bg-brand-beige py-24">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center gap-16">
+                <div class="flex-1 relative gs-reveal">
+                    <div class="aspect-square rounded-full overflow-hidden border-8 border-white shadow-xl relative z-10">
+                        <img src="nutricare.jpeg" alt="Nandini Roy Chowdhury" class="w-full h-full object-cover">
+                    </div>
+                    <!-- decorative background -->
+                    <div class="absolute inset-0 bg-brand-sage rounded-full scale-105 -z-10 translate-x-4 translate-y-4"></div>
+                </div>
+                <div class="flex-1 space-y-6 gs-reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark">Meet Nandini</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        My journey into nutrition was deeply personal. Having navigated my own health challenges, I discovered the profound impact that real, scientifically-backed nutrition can have on the body and mind. 
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Founded in 2025, NutriCare is built on the philosophy that every individual deserves a customized roadmap to wellnesswithout sacrificing the joy of eating.
+                    </p>
+                    <div class="pt-4">
+                        <button onclick="router('about')" class="font-bold text-brand-emerald flex items-center gap-2 hover:text-brand-olive transition-colors pb-1 border-b-2 border-brand-emerald">
+                            Read My Full Story
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 gs-reveal">
+                <span class="text-brand-emerald font-semibold tracking-wider text-sm uppercase">Success Stories</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mt-2 mb-4">Real Transformations</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Witness the journeys of individuals who reclaimed their health.</p>
+            </div>
+
+            <!-- Filter/Search Tools -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-10 gs-reveal">
+                <div class="relative w-full sm:w-96">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                    <input type="text" id="test-search" placeholder="Search by goal (e.g., PCOS, Weight Loss)..." class="w-full pl-12 pr-4 py-3 rounded-full border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-emerald/50 transition-all shadow-sm">
+                </div>
+                <div class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 hide-scrollbar">
+                    <button class="filter-btn active px-6 py-2 rounded-full bg-brand-emerald text-white text-sm font-medium whitespace-nowrap" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50 whitespace-nowrap" data-filter="Weight Loss">Weight Loss</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-200 text-sm font-medium hover:bg-gray-50 whitespace-nowrap" data-filter="PCOS">PCOS</button>
+                </div>
+            </div>
+
+            <!-- Testimonial Masonry Grid -->
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered by JS -->
+            </div>
+
+            <div class="text-center mt-12">
+                <button id="load-more-btn" class="px-8 py-3 rounded-full font-semibold text-brand-emerald border-2 border-brand-emerald/20 hover:border-brand-emerald transition-all hidden">
+                    Load More Stories
+                </button>
+            </div>
+        </section>
+
+        <section class="bg-brand-dark py-20 text-brand-ivory relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-sage to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="gs-reveal">
+                    <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-2 counter" data-target="100">0</div>
+                    <div class="text-brand-sage font-medium">+ Happy Patients</div>
+                </div>
+                <div class="gs-reveal" style="transition-delay: 100ms">
+                    <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-2 counter" data-target="2">0</div>
+                    <div class="text-brand-sage font-medium">Consultation Chambers</div>
+                </div>
+                <div class="gs-reveal" style="transition-delay: 200ms">
+                    <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-2">100%</div>
+                    <div class="text-brand-sage font-medium">Customized Plans</div>
+                </div>
+                <div class="gs-reveal" style="transition-delay: 300ms">
+                    <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-2">2025</div>
+                    <div class="text-brand-sage font-medium">Year Established</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 max-w-4xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 gs-reveal">
+                <h2 class="font-serif text-4xl text-brand-dark mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600">Everything you need to know about our consultation process.</p>
+            </div>
+            
+            <div id="faq-container" class="space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Call to Action Banner -->
+        <section class="max-w-7xl mx-auto px-6 md:px-12 mb-24 gs-reveal">
+            <div class="bg-brand-emerald rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-sage rounded-full mix-blend-multiply opacity-50 blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-brand-gold rounded-full mix-blend-multiply opacity-30 blur-3xl"></div>
+                
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6 relative z-10">Ready to Transform <br>Your Health?</h2>
+                <p class="text-brand-beige text-lg mb-10 max-w-2xl mx-auto relative z-10">Begin your journey towards sustainable wellness today. No extreme diets, just science and care.</p>
+                <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="relative z-10 bg-white text-brand-emerald px-10 py-5 rounded-full font-bold text-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 inline-flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Message on WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= ABOUT VIEW ================= -->
+    <main id="about-view" class="view-section pt-32 pb-24 relative hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <!-- Hero -->
+            <div class="text-center max-w-3xl mx-auto mb-20 gs-reveal">
+                <h1 class="font-serif text-5xl md:text-6xl text-brand-dark mb-6">My Journey to Wellness</h1>
+                <p class="text-xl text-gray-600 leading-relaxed">Turning personal health challenges into a lifelong mission to heal and empower others through nutrition.</p>
+            </div>
+
+            <!-- Story Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+                <div class="order-2 lg:order-1 space-y-6 text-gray-700 text-lg leading-relaxed gs-reveal">
+                    <p>
+                        My exploration into the world of nutrition didn't start in a classroom; it began with my own body. Living with vitiligo for many years, I explored various treatments and perspectives on health. 
+                    </p>
+                    <p>
+                        Through this profound personal experience, I realized the undeniable connection between what we consume and how our bodies respond, heal, and thrive. This realization ignited a deep, unwavering passion for clinical nutrition.
+                    </p>
+                    <p>
+                        Motivated by my journey, I pursued rigorous professional education in nutrition. I wanted to understand the science behind food so I could help not just myself, but others who feel lost in their health journeys.
+                    </p>
+                    <div class="p-6 bg-brand-sage/10 rounded-2xl border-l-4 border-brand-sage mt-8">
+                        <p class="italic font-serif text-xl text-brand-emerald">
+                            "Every individual deserves personalized nutrition guidance tailored to their unique health goals, biology, and lifestyle. Wellness is not a one-size-fits-all destination."
+                        </p>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 gs-reveal">
+                    <img src="nutricare.jpeg" alt="Nandini's Story" class="rounded-[2rem] w-full shadow-2xl hover-lift">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="max-w-4xl mx-auto mb-32 gs-reveal">
+                <h2 class="font-serif text-4xl text-center mb-16 text-brand-dark">Milestones</h2>
+                
+                <div class="relative border-l-2 border-brand-sage/30 pl-8 space-y-12 ml-4 md:ml-0">
+                    <!-- Timeline Item 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-brand-ivory border-4 border-brand-emerald w-5 h-5 rounded-full mt-1.5"></div>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-2">The Spark</h3>
+                        <p class="text-gray-600">Personal experiences with vitiligo sparked a profound interest in holistic health and dietary impacts on autoimmune conditions, leading to rigorous academic pursuit.</p>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-brand-ivory border-4 border-brand-sage w-5 h-5 rounded-full mt-1.5"></div>
+                        <span class="text-sm font-bold text-brand-gold uppercase tracking-widest mb-1 block">2025</span>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-2">Founding NutriCare</h3>
+                        <p class="text-gray-600">Officially established NutriCare by Nandini to provide evidence-based, compassionate nutritional coaching to the community.</p>
+                    </div>
+                    <!-- Timeline Item 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-brand-ivory border-4 border-brand-sage w-5 h-5 rounded-full mt-1.5"></div>
+                        <span class="text-sm font-bold text-brand-gold uppercase tracking-widest mb-1 block">First Year Milestone</span>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-2">Rapid Expansion</h3>
+                        <p class="text-gray-600">Successfully opened 2 physical consultation chambers and guided over 100+ patients across global online and local offline consultations.</p>
+                    </div>
+                    <!-- Timeline Item 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-brand-ivory border-4 border-brand-olive w-5 h-5 rounded-full mt-1.5"></div>
+                        <span class="text-sm font-bold text-brand-gold uppercase tracking-widest mb-1 block">The Future</span>
+                        <h3 class="text-2xl font-bold text-brand-dark mb-2">Vision for Tomorrow</h3>
+                        <p class="text-gray-600">Planning to expand NutriCare into diverse health and wellness ventures, continually integrating advanced clinical research.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= CONTACT VIEW ================= -->
+    <main id="contact-view" class="view-section pt-32 pb-24 relative hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 gs-reveal">
+                <h1 class="font-serif text-5xl text-brand-dark mb-4">Get in Touch</h1>
+                <p class="text-gray-600 text-lg">Take the first step towards a healthier you. We are here to answer your questions and set up your consultation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+                <!-- Left: Info & Map -->
+                <div class="space-y-8 gs-reveal">
+                    <div class="bg-white p-8 rounded-3xl shadow-soft">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <a href="tel:9593369672" class="flex items-center gap-4 text-gray-700 hover:text-brand-emerald transition-colors group">
+                                <div class="w-12 h-12 rounded-full bg-brand-sage/10 flex items-center justify-center group-hover:bg-brand-emerald group-hover:text-white transition-colors">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Call Us</p>
+                                    <p class="font-medium">+91 95933 69672</p>
+                                </div>
+                            </a>
+                            <a href="mailto:nutricarebynandini@gmail.com" class="flex items-center gap-4 text-gray-700 hover:text-brand-emerald transition-colors group">
+                                <div class="w-12 h-12 rounded-full bg-brand-sage/10 flex items-center justify-center group-hover:bg-brand-emerald group-hover:text-white transition-colors">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Email Us</p>
+                                    <p class="font-medium">nutricarebynandini@gmail.com</p>
+                                </div>
+                            </a>
+                            <div class="flex items-center gap-4 text-gray-700">
+                                <div class="w-12 h-12 rounded-full bg-brand-sage/10 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Santi Medical</p>
+                                    <p class="font-medium">Biswas Para, Sunity Road By Lane, Cooch Behar, West Bengal – 736101</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-gray-100 mb-8">
+                            <div class="flex items-center gap-4 text-gray-700">
+                                <div class="w-12 h-12 rounded-full bg-brand-gold/10 flex items-center justify-center">
+                                    <i data-lucide="star" class="w-5 h-5 text-brand-gold fill-current"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-0.5">
+                                        <p class="text-sm text-gray-500 font-medium">Reviews</p>
+                                        <span class="bg-brand-gold/20 text-brand-gold text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Premium</span>
+                                    </div>
+                                    <p class="font-bold text-brand-dark">⭐ 4.8/5 Rating</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Consultation Chamber Image -->
+                    <div class="bg-white p-3 rounded-3xl shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        <img src="shanti.jpeg" class="w-full h-56 object-cover rounded-[1.5rem]" alt="Consultation Chamber">
+                        <p class="text-center text-brand-dark font-medium text-sm mt-3 mb-1">Shanti Medical<br><span class="text-brand-sage text-xs">Consultation Chamber</span></p>
+                    </div>
+
+                </div>
+
+                <!-- Right: Form -->
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-soft gs-reveal">
+                    <h3 class="text-3xl font-serif text-brand-dark mb-2">Book a Consultation</h3>
+                    <p class="text-gray-500 mb-8">Fill out the form below and our team will get back to you shortly.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('In a production environment, this would submit via an API. Thank you!');" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Full Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors bg-gray-50/50">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Phone Number</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors bg-gray-50/50">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors bg-gray-50/50">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Primary Health Goal</label>
+                            <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors bg-gray-50/50 appearance-none">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="Weight Management">Weight Management (Loss/Gain)</option>
+                                <option value="PCOS">PCOS/PCOD Nutrition</option>
+                                <option value="Diabetes">Diabetes Management</option>
+                                <option value="Thyroid">Thyroid Management</option>
+                                <option value="Pregnancy">Pregnancy / Postpartum</option>
+                                <option value="Other">Other Clinical Issue</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Message (Optional)</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition-colors bg-gray-50/50"></textarea>
+                        </div>
+                        <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-emerald text-white font-bold py-4 rounded-xl hover:bg-brand-dark transition-colors shadow-lg shadow-brand-emerald/20 flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Premium Social Media Section -->
+            <div class="mt-16 md:mt-24 gs-reveal">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h3 class="text-3xl font-serif text-brand-dark mb-4">Follow NutriCare by Nandini</h3>
+                    <p class="text-gray-500 text-lg leading-relaxed">Stay connected for nutrition tips, wellness updates, healthy recipes, and expert guidance.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/nutricarebynandini" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center bg-white border border-gray-100 rounded-[2rem] p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden shadow-soft">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#E1306C]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="relative w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-gray-50">
+                            <svg class="w-10 h-10 text-[#E1306C]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.933 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.863.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.359 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.344-2.227.411-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.227-.054-1.275-.07-1.65-.07-4.859 0-3.211.015-3.586.074-4.859.061-1.171.255-1.816.42-2.236.21-.569.479-.96.899-1.379.419-.421.824-.69 1.38-.9.42-.165 1.065-.359 2.227-.42 1.275-.054 1.65-.07 4.859-.07l.045.03zm0 5.397c-2.455 0-4.445 1.99-4.445 4.445s1.99 4.445 4.445 4.445 4.445-1.99 4.445-4.445-1.99-4.445-4.445-4.445zm0 6.731c-1.262 0-2.286-1.024-2.286-2.286 0-1.262 1.024-2.286 2.286-2.286 1.262 0 2.286 1.024 2.286 2.286 0 1.262-1.024 2.286-2.286 2.286zm5.272-6.953c-.53 0-.962.432-.962.962 0 .53.432.962.962.962.53 0 .962-.432.962-.962 0-.53-.432-.962-.962-.962z"/></svg>
+                        </div>
+                        
+                        <h4 class="font-bold text-xl text-brand-dark mb-1 relative z-10">Instagram</h4>
+                        <p class="text-sm text-gray-500 mb-6 relative z-10">@nutricarebynandini</p>
+                        
+                        <span class="text-sm font-bold text-[#E1306C] uppercase tracking-widest relative z-10 flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                            Follow <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+                    
+                    <!-- Facebook -->
+                    <a href="https://facebook.com/NutriCarebyNandini" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center bg-white border border-gray-100 rounded-[2rem] p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden shadow-soft">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#1877F2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="relative w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-gray-50">
+                            <svg class="w-10 h-10 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-1.11 0-2.517.239-2.517 1.427v2.552h3.805l-.563 3.667h-3.242v7.979C19.78 22.868 24 17.947 24 12c0-6.627-5.373-12-12-12S0 5.373 0 12c0 5.96 4.226 10.902 9.101 11.691z"/></svg>
+                        </div>
+                        
+                        <h4 class="font-bold text-xl text-brand-dark mb-1 relative z-10">Facebook</h4>
+                        <p class="text-sm text-gray-500 mb-6 relative z-10">NutriCare by Nandini</p>
+                        
+                        <span class="text-sm font-bold text-[#1877F2] uppercase tracking-widest relative z-10 flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                            Follow <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/company/nutricarebynandini" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center bg-white border border-gray-100 rounded-[2rem] p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden shadow-soft">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#0A66C2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="relative w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-gray-50">
+                            <svg class="w-10 h-10 text-[#0A66C2]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                        
+                        <h4 class="font-bold text-xl text-brand-dark mb-1 relative z-10">LinkedIn</h4>
+                        <p class="text-sm text-gray-500 mb-6 relative z-10">NutriCare by Nandini</p>
+                        
+                        <span class="text-sm font-bold text-[#0A66C2] uppercase tracking-widest relative z-10 flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                            Follow <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-brand-dark text-brand-ivory pt-20 pb-10 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand Col -->
+                <div class="space-y-6">
+                    <a href="#" onclick="router('home')" class="flex items-center gap-3">
+                        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 70V30l40 40V30" stroke="#FAF9F6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M70 30C80 20 90 25 90 35c0 10-20 15-20 15" fill="#C5A869"/>
+                        </svg>
+                        <span class="font-serif text-2xl tracking-wide">NutriCare</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Empowering individuals through personalized, evidence-based clinical nutrition for sustainable, lifelong wellness.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Col -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li><a href="#" onclick="router('home')" class="hover:text-brand-gold transition-colors">Home</a></li>
+                        <li><a href="#" onclick="router('about')" class="hover:text-brand-gold transition-colors">About Nandini</a></li>
+                        <li><a href="#" onclick="router('home'); setTimeout(()=>document.getElementById('services').scrollIntoView(),100);" class="hover:text-brand-gold transition-colors">Specialized Services</a></li>
+                        <li><a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1"><i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Col -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 mt-0.5 text-brand-gold"></i>
+                            +91 95933 69672
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 mt-0.5 text-brand-gold"></i>
+                            nutricarebynandini@gmail.com
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-brand-gold"></i>
+                            Biswas Para, Sunity Road By Lane, <br>Cooch Behar, West Bengal – 736101
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Col -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for health tips and nutritional updates.</p>
+                    <form class="flex" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Email Address" required class="bg-white/10 text-white placeholder-gray-500 px-4 py-2 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-brand-gold w-full text-sm">
+                        <button type="submit" class="bg-brand-gold text-brand-dark px-4 py-2 rounded-r-lg font-bold hover:bg-white transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 NutriCare by Nandini. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-brand-gold">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-gold">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/916294508696" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center animate-bounce">
+        <!-- SVG icon for WhatsApp since Lucide doesn't have official brand icons always -->
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // --- 1. DATA STRUCTURES (Admin Friendly Placeholders) ---
+        
+        const servicesData = [
+            { id: 1, title: "Weight Loss", icon: "trending-down", desc: "Sustainable fat loss plans without starvation, preserving muscle mass." },
+            { id: 2, title: "Weight Gain", icon: "trending-up", desc: "Healthy, calorie-dense plans to build mass safely." },
+            { id: 3, title: "PCOS Nutrition", icon: "flower", desc: "Hormonal balance diets specifically tailored for PCOS/PCOD management." },
+            { id: 4, title: "Diabetes Management", icon: "activity", desc: "Blood sugar regulation through balanced, low-GI meal planning." },
+            { id: 5, title: "Thyroid Nutrition", icon: "thermometer", desc: "Nutritional support to optimize thyroid gland function." },
+            { id: 6, title: "Pregnancy Nutrition", icon: "baby", desc: "Vital nutrients for maternal health and optimal fetal development." },
+            { id: 7, title: "Child Nutrition", icon: "smile", desc: "Fostering healthy eating habits and growth in toddlers and teens." },
+            { id: 8, title: "Sports Nutrition", icon: "dumbbell", desc: "Performance-enhancing diets for athletes and active individuals." },
+            { id: 9, title: "Gut Health", icon: "leaf", desc: "Microbiome optimization for IBS, bloating, and digestion issues." }
+        ];
+
+        const testimonialsData = [
+            { id: 1, name: "Mita Das", initials: "MD", occupation: "School Teacher", city: "", goal: "Weight Loss & Thyroid", duration: "5 Months", rating: 5, review: "The personalized meal plans fit perfectly into my daily routine. The guidance was practical, supportive, and easy to follow.", achievement: "Lost 8 kg and developed healthier eating habits" },
+            { id: 2, name: "Sriansh Poddar", initials: "SP", occupation: "School Student", city: "", goal: "Healthy Weight Gain", duration: "4 Months", rating: 5, review: "The diet plans were simple and enjoyable. I feel much healthier and more energetic now.", achievement: "Healthy weight gain with improved energy" },
+            { id: 3, name: "Ananya Roy", initials: "AR", occupation: "Homemaker", city: "", goal: "PCOS Management", duration: "6 Months", rating: 5, review: "The regular follow-ups kept me motivated, and the diet was easy to maintain.", achievement: "Better lifestyle management and improved overall well-being" },
+            { id: 4, name: "Subhajit Saha", initials: "SS", occupation: "Business Owner", city: "", goal: "Diabetes Nutrition", duration: "5 Months", rating: 5, review: "Every consultation gave me practical advice that I could actually follow in my busy schedule.", achievement: "Improved dietary habits and better blood sugar management" },
+            { id: 5, name: "Poulomi Ghosh", initials: "PG", occupation: "College Student", city: "", goal: "Gut Health", duration: "3 Months", rating: 5, review: "Small changes in my daily meals made a huge difference. Highly recommended.", achievement: "Significant improvement in digestion" },
+            { id: 6, name: "Ritam Sen", initials: "RS", occupation: "Bank Employee", city: "", goal: "Weight Loss", duration: "6 Months", rating: 5, review: "The diet plans were realistic and perfectly suited my work routine.", achievement: "Lost 10 kg" },
+            { id: 7, name: "Debolina Chakraborty", initials: "DC", occupation: "Lecturer", city: "", goal: "Heart-Healthy Nutrition", duration: "5 Months", rating: 5, review: "Professional guidance with continuous motivation throughout the journey.", achievement: "Improved overall eating habits" },
+            { id: 8, name: "Rahul Sharma", initials: "RS", occupation: "Software Engineer", city: "Bangalore", goal: "Weight Loss", duration: "5 Months", rating: 5, review: "Online consultations were convenient, personalized, and incredibly effective.", achievement: "Lost 11 kg" },
+            { id: 9, name: "Priya Nair", initials: "PN", occupation: "UX Designer", city: "Bangalore", goal: "PCOS Nutrition", duration: "6 Months", rating: 5, review: "Flexible meal plans that fit my hectic work schedule.", achievement: "" },
+            { id: 10, name: "Aman Verma", initials: "AV", occupation: "Marketing Professional", city: "Delhi", goal: "Fatty Liver Nutrition", duration: "6 Months", rating: 5, review: "The guidance helped me build healthier eating habits that I could actually sustain.", achievement: "" },
+            { id: 11, name: "Neha Kapoor", initials: "NK", occupation: "HR Manager", city: "Delhi", goal: "Weight Management", duration: "4 Months", rating: 5, review: "Every recommendation felt practical and tailored to my lifestyle.", achievement: "" },
+            { id: 12, name: "Sohini Mukherjee", initials: "SM", occupation: "Chartered Accountant", city: "Kolkata", goal: "Thyroid Nutrition", duration: "5 Months", rating: 5, review: "Excellent follow-up support and realistic meal planning.", achievement: "" },
+            { id: 13, name: "Arindam Bose", initials: "AB", occupation: "Business Consultant", city: "Kolkata", goal: "Diabetes Nutrition", duration: "6 Months", rating: 5, review: "The consultation process was smooth, and the advice was easy to implement.", achievement: "" },
+            { id: 14, name: "Riya Banerjee", initials: "RB", occupation: "College Student", city: "Kolkata", goal: "Healthy Weight Gain", duration: "4 Months", rating: 5, review: "I reached my goals without relying on unhealthy eating habits.", achievement: "" }
+        ];
+
+        const faqsData = [
+            { q: "Do I need to eat special/expensive diet foods?", a: "No! We believe in utilizing local, seasonal, and readily available ingredients. Your diet plan is designed around what you naturally prefer and have access to." },
+            { q: "How are online consultations conducted?", a: "Online consultations are done via Google Meet/Zoom. We discuss your history, goals, and lifestyle, and your customized plan is delivered digitally with continuous WhatsApp support." },
+            { q: "Will I have to starve to lose weight?", a: "Absolutely not. Starvation slows down metabolism. Our plans ensure you eat nutrient-dense meals that keep you satiated while achieving your goals." },
+            { q: "How often do we follow up?", a: "Follow-ups are typically scheduled every 10-14 days to track progress, make adjustments to your diet, and keep you motivated." }
+        ];
+
+        // --- 2. RENDERING FUNCTIONS ---
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if(!grid) return;
+            
+            grid.innerHTML = servicesData.map((s, index) => `
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 hover:border-brand-sage hover:shadow-soft transition-all duration-300 group hover:-translate-y-1 gs-reveal" style="transition-delay: ${index * 50}ms">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-beige text-brand-emerald flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-brand-emerald group-hover:text-white transition-all">
+                        <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">${s.title}</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">${s.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderTestimonials(filter = 'all', searchQuery = '') {
+            const grid = document.getElementById('testimonials-grid');
+            if(!grid) return;
+
+            const filtered = testimonialsData.filter(t => {
+                const matchFilter = filter === 'all' || t.goal.toLowerCase().includes(filter.toLowerCase());
+                const searchLower = searchQuery.toLowerCase();
+                const matchSearch = t.goal.toLowerCase().includes(searchLower) || 
+                                    t.review.toLowerCase().includes(searchLower) ||
+                                    t.name.toLowerCase().includes(searchLower);
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">No stories found matching your criteria.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((t, i) => `
+                <div class="h-full">
+                    <div class="h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 gs-reveal" style="transition-delay: ${(i % 3) * 100}ms">
+                        <!-- Header with avatar and meta -->
+                        <div class="p-6 pb-4 border-b border-gray-50 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-brand-sage/20 text-brand-emerald flex items-center justify-center font-serif text-xl font-bold shrink-0">
+                                ${t.initials}
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-brand-dark">${t.name}</h4>
+                                <p class="text-gray-500 text-xs">${t.occupation}${t.city ? ', ' + t.city : ''}</p>
+                            </div>
+                            <div class="flex text-brand-gold text-xs shrink-0">
+                                ${[...Array(t.rating)].map(() => `<i data-lucide="star" class="w-3 h-3 fill-current"></i>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="mb-4 inline-flex items-center flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-brand-emerald/10 text-brand-emerald text-[10px] font-bold uppercase tracking-wider rounded-full">${t.goal}</span>
+                                <span class="px-3 py-1 text-gray-500 text-xs font-medium border border-gray-100 rounded-full bg-gray-50">${t.duration}</span>
+                            </div>
+                            <p class="text-gray-700 text-sm italic flex-1 mb-4 leading-relaxed">"${t.review}"</p>
+                            
+                            ${t.achievement ? `
+                            <div class="mt-auto bg-brand-beige/50 rounded-xl p-3 border border-brand-sage/20">
+                                <p class="text-xs font-bold text-brand-emerald flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                                    <span>${t.achievement}</span>
+                                </p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            if(!container) return;
+
+            container.innerHTML = faqsData.map((f, i) => `
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden gs-reveal" style="transition-delay: ${i*50}ms">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(${i})">
+                        <span class="font-bold text-brand-dark pr-4">${f.q}</span>
+                        <i data-lucide="chevron-down" id="faq-icon-${i}" class="w-5 h-5 text-brand-emerald transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-${i}" class="max-h-0 overflow-hidden transition-all duration-300 bg-gray-50/50">
+                        <p class="p-6 pt-0 text-gray-600 text-sm leading-relaxed">${f.a}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 3. UI INTERACTIONS & ROUTING ---
+
+        // Simple SPA Router
+        function router(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => el.classList.add('hidden'), 300); // Wait for fade out
+            });
+
+            // Show selected view
+            setTimeout(() => {
+                const target = document.getElementById(`${viewId}-view`);
+                target.classList.remove('hidden');
+                // Force reflow
+                void target.offsetWidth;
+                target.classList.add('active');
+                
+                window.scrollTo(0, 0);
+                
+                // Re-trigger animations for new view
+                ScrollTrigger.refresh();
+                initAnimations();
+            }, 300);
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(!mobileMenu.classList.contains('hidden')){
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // FAQ Toggle
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer.style.maxHeight) {
+                answer.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                // Close others
+                document.querySelectorAll('[id^="faq-answer-"]').forEach(el => el.style.maxHeight = null);
+                document.querySelectorAll('[id^="faq-icon-"]').forEach(el => el.classList.remove('rotate-180'));
+                
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // --- STREAMING_CHUNK:Initializing GSAP Animations ---
+        function initAnimations() {
+            // Register ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Reveal elements on scroll
+            const revealElements = document.querySelectorAll('.gs-reveal');
+            revealElements.forEach(el => {
+                // reset state if re-initialized
+                gsap.set(el, { y: 50, opacity: 0 });
+                
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 85%",
+                    onEnter: () => {
+                        gsap.to(el, {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.8,
+                            ease: "power3.out",
+                            clearProps: "all" // Clears inline styles after animation
+                        });
+                    },
+                    once: true
+                });
+            });
+
+            // Number Counters
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        const target = +counter.getAttribute('data-target');
+                        gsap.to(counter, {
+                            innerHTML: target,
+                            duration: 2,
+                            snap: { innerHTML: 1 },
+                            ease: "power1.out",
+                            onUpdate: function() {
+                                counter.innerHTML = Math.ceil(this.targets()[0].innerHTML);
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // --- 4. LIFECYCLE ---
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render Initial Data
+            renderServices();
+            renderTestimonials();
+            renderFAQs();
+            
+            // Initialize Icons
+            lucide.createIcons();
+
+            // Setup Filter/Search Listeners
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const searchInput = document.getElementById('test-search');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-brand-emerald', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-600');
+                    });
+                    const target = e.target;
+                    target.classList.remove('bg-white', 'text-gray-600');
+                    target.classList.add('active', 'bg-brand-emerald', 'text-white');
+                    
+                    renderTestimonials(target.dataset.filter, searchInput?.value || '');
+                });
+            });
+
+            if(searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+                    renderTestimonials(activeFilter, e.target.value);
+                });
+            }
+
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(menuBtn) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('flex');
+                });
+            }
+
+            // Glass Header on Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-glass');
+                    nav.classList.replace('py-4', 'py-2');
+                } else {
+                    nav.classList.remove('shadow-glass');
+                    nav.classList.replace('py-2', 'py-4');
+                }
+            });
+
+            // Remove Loader & Init Animations
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    initAnimations();
+                }, 800);
+            }, 1500); // 1.5s simulated loading for premium feel
+        });
+
+    </script>
+</body>
+</html>
